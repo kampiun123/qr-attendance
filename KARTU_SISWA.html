@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Kartu Siswa</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f0f0;color:#333;padding:20px}h1{text-align:center;margin-bottom:20px;color:#333}.box{background:#fff;border-radius:12px;padding:20px;max-width:900px;margin:0 auto 20px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}textarea{width:100%;height:130px;background:#f8f9fa;border:2px solid #dee2e6;border-radius:8px;color:#333;padding:12px;font-family:monospace;font-size:11px}.row{display:flex;gap:10px;margin-bottom:10px}.row input,.row select{flex:1;padding:10px;border-radius:6px;border:2px solid #dee2e6;background:#f8f9fa;color:#333}.btns{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}button{flex:1;padding:15px;border:none;border-radius:8px;font-size:1rem;cursor:pointer;font-weight:bold;min-width:100px}.gen{background:#2563eb;color:#fff}.pdf{background:#dc2626;color:#fff}.prt{background:#16a34a;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px;max-width:1200px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:0;border:2px solid #2563eb;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1)}.hdr{background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:12px;text-align:center}.sch{font-size:14px;font-weight:bold;color:#fff;text-transform:uppercase;letter-spacing:1px}.sub{font-size:10px;color:#bfdbfe;margin-top:2px}.body{display:flex;gap:15px;padding:15px}.photo{width:80px;height:100px;background:#e5e7eb;border-radius:8px;overflow:hidden;flex-shrink:0;border:2px solid #d1d5db;cursor:pointer;position:relative}.photo:hover{border-color:#2563eb}.photo img{width:100%;height:100%;object-fit:cover}.photo input{position:absolute;width:100%;height:100%;opacity:0;cursor:pointer}.info{flex:1}.qr{text-align:center;padding:5px;background:#f8fafc;border-radius:8px}.qr img{width:85px;height:85px}.ir{margin-bottom:6px}.il{font-size:9px;color:#6b7280;text-transform:uppercase;font-weight:bold}.iv{font-size:13px;font-weight:bold;color:#1f2937}.nm{font-size:15px;color:#2563eb}.ft{background:#f1f5f9;text-align:center;padding:10px;font-size:11px;color:#64748b;border-top:1px solid #e2e8f0}.note{background:#dbeafe;border:1px solid #3b82f6;border-radius:8px;padding:10px;margin-top:10px;font-size:11px;color:#1e40af}@media print{body{background:#fff;padding:10px}.box,h1{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:15px}.card{break-inside:avoid;box-shadow:none}.photo input{display:none}}</style>
+</head><body>
+<h1>Kartu Absensi Siswa</h1>
+<div class="box">
+<div class="row">
+<input id="sk" value="SMP Negeri 1 Trashure" placeholder="Nama Sekolah">
+<select id="kl"><option value="7A">Kelas 7A</option><option value="7B">Kelas 7B</option><option value="7C">Kelas 7C</option><option value="7D">Kelas 7D</option><option value="7E">Kelas 7E</option><option value="7F">Kelas 7F</option><option value="8A">Kelas 8A</option><option value="8B">Kelas 8B</option><option value="8C">Kelas 8C</option><option value="8D">Kelas 8D</option><option value="8E">Kelas 8E</option><option value="8F">Kelas 8F</option><option value="9A">Kelas 9A</option><option value="9B">Kelas 9B</option><option value="9C">Kelas 9C</option><option value="9D">Kelas 9D</option><option value="9E">Kelas 9E</option><option value="9F">Kelas 9F</option></select>
+</div>
+<p style="color:#666;font-size:12px;margin-bottom:5px"><b>Format:</b> No | Nama | NIS | NISN | URL_Foto (opsional)</p>
+<textarea id="dt">1	Adelia Putri Rahmawati	480P	115754172	
+2	Afandi Pratama	488L	114088396	
+3	Afrin Nur Hidayah	495P	113069766	</textarea>
+<div class="note">📸 Foto bisa dari URL (kolom ke-5) atau <b>klik kotak foto</b> untuk upload manual!</div>
+<div class="btns"><button class="gen" onclick="go()">Generate Kartu</button><button class="pdf" onclick="savePDF()">Save PDF</button><button class="prt" onclick="window.print()">Print</button></div>
+</div>
+<div id="out" class="grid"></div>
+<script>
+function go(){
+  var s=document.getElementById('sk').value;
+  var kl=document.getElementById('kl').value;
+  var t=document.getElementById('dt').value.trim();
+  var o=document.getElementById('out');
+  o.innerHTML='';
+  if(!t)return alert('Paste data siswa dulu!');
+  var rows=t.split('\n');
+  for(var i=0;i<rows.length;i++){
+    var c=rows[i].split('\t');
+    if(c.length<3)continue;
+    var no=c[0]||''+(i+1);
+    var nm=c[1]||'';
+    var ns=c[2]||'';
+    var nn=c[3]||'';
+    var foto=c[4]?c[4].trim():'';
+    var ph=foto||'https://ui-avatars.com/api/?name='+encodeURIComponent(nm)+'&background=e5e7eb&color=374151&size=150&bold=true';
+    var u='https://script.google.com/macros/s/AKfycbxZrGDePFk_sVyVp3zkzkH-QEGY7qJFHZ-QpJOEJVk7ziluGXlckUWMbmfIcNnqbOS15g/exec?n='+encodeURIComponent(nm.replace(/\s+/g,'_'))+'&i='+encodeURIComponent(ns)+'&nisn='+encodeURIComponent(nn);
+    var q='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data='+encodeURIComponent(u);
+    o.innerHTML+='<div class="card"><div class="hdr"><div class="sch">'+s+'</div><div class="sub">KARTU ABSENSI SISWA</div></div><div class="body"><div class="photo" onclick="document.getElementById(\'f'+i+'\').click()"><img id="p'+i+'" src="'+ph+'" onerror="this.src=\'https://ui-avatars.com/api/?name='+encodeURIComponent(nm)+'&background=e5e7eb&color=374151&size=150\'"><input type="file" id="f'+i+'" accept="image/*" onchange="lp(this,'+i+')"></div><div class="info"><div class="ir"><div class="il">Nama Lengkap</div><div class="iv nm">'+nm+'</div></div><div class="ir"><div class="il">Kelas</div><div class="iv">'+kl+'</div></div><div class="ir"><div class="il">NIS</div><div class="iv">'+ns+'</div></div><div class="ir"><div class="il">NISN</div><div class="iv">'+nn+'</div></div></div><div class="qr"><img src="'+q+'"></div></div><div class="ft">No. Absen: '+no+' | Scan QR untuk Absensi</div></div>';
+  }
+}
+function lp(input,idx){if(input.files&&input.files[0]){var r=new FileReader();r.onload=function(e){document.getElementById('p'+idx).src=e.target.result;};r.readAsDataURL(input.files[0]);}}
+function savePDF(){alert('Pilih "Save as PDF" di printer dialog!');window.print();}
+go();
+</script>
+</body></html>
